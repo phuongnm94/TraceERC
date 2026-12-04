@@ -209,7 +209,6 @@ if __name__=='__main__':
     parser.add_argument('--output_folder', type=str,  help='path folder save all data', default='./finetuned_llm/')
     parser.add_argument('--path_emotional_first_prediction',  type=str, default=None, help='path of emotional first prediction') 
     parser.add_argument('--predefined_label_in_prompt',  action="store_true", help='predefined label in prompting', default=False) 
-    parser.add_argument('--do_eval_test_in_training', action="store_true", help='do_eval_test_in_training', default=False)
     parser.add_argument('--use_gold_ec', action="store_true", help='use_gold_ec for training data', default=False)
     parser.add_argument('--not_train_with_pred_ec', action="store_true", help='not_train_with_pred_ec for training data', default=False)
     parser.add_argument('--feed_forward_window_only', action="store_true", help='feed_forward_window_only', default=False)
@@ -241,19 +240,18 @@ if __name__=='__main__':
     # generate training data for LLM  
     args.prompting_type_jsonl_data = prompting_type_jsonl_data
     all_path_folder_preprocessed_data = [f"{output_dir}/{args.data_name}.{d_type}.{args.kshot}shot_w{args.window}_{prompting_type_jsonl_data}.jsonl" \
-        for d_type in [ 'train' , 'valid',  'test']]
+        for d_type in (([ 'train'] if args.do_train or args.do_eval_train else []) + [ 'valid',  'test'])]
     if args.re_gen_data:
         process(all_path_folder_preprocessed_data, args) 
                     
     
     # Load jsonl data from disk
-    dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[0], split="train", cache_dir=output_dir)
     valid_dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[1], split="train", cache_dir=output_dir)
     test_dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[2], split="train", cache_dir=output_dir)
-    
-    if args.do_eval_test_in_training:
-        valid_dataset2 = valid_dataset
-        valid_dataset = test_dataset
+    if args.do_train or args.do_eval_train:
+        dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[0], split="train", cache_dir=output_dir)
+    else: 
+        dataset = valid_dataset # just for code run without problem - but this will not be used
     
 
     # Load model and tokenizer
@@ -396,10 +394,7 @@ if __name__=='__main__':
         result = trainer.evaluate(test_dataset, metric_key_prefix='test')
         print(f"Test result = {result}")
         
-    if args.do_eval_dev:
-        if args.do_eval_test_in_training:
-            valid_dataset = valid_dataset2
-        
+    if args.do_eval_dev: 
         print("eval dev .... ")
         result = trainer.evaluate(valid_dataset, metric_key_prefix='valid')
         print(f"Valid result = {result}")
