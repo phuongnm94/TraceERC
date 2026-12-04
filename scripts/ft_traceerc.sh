@@ -8,7 +8,6 @@ DATANAME="iemocap" # "emorynlp" "meld"
 # train setting
 BASH_DIR="$(dirname "$0")"
 source ${BASH_DIR}/${DATANAME}_setting.sh
-echo "_ep${EP}_step${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}_w${WINDOW}_${PROMPT_TYPE}_seed${seed}_L${MAX_SEQ_LEN}_llmdesc${EXTRACT_PROMTING_LLM_ID}_ED${EVAL_DELAY}_predefinedlb-False_idRun-${FT_MODEL_ID}"
 # -------------
 
 DATA_FOLDER="./data/"

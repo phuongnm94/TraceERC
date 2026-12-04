@@ -9,7 +9,6 @@ DATANAME="iemocap" # "emorynlp" "meld"
 # train setting
 BASH_DIR="$(dirname "$0")"
 source ${BASH_DIR}/${DATANAME}_setting.sh
-echo "_ep${EP}_step-${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}_w${WINDOW}_${PROMPT_TYPE}_seed${seed}_L${MAX_SEQ_LEN}_llmdesc${EXTRACT_PROMTING_LLM_ID}_ED${EVAL_DELAY}_predefinedlb-False_idRun-${FT_MODEL_ID}"
 # -------------
 
 DATA_FOLDER="./data/"
@@ -20,10 +19,11 @@ MODEL_ID="Qwen/Qwen3-14B"
 for seed in  41 ;
 do  
     # in-context learning with BiosERC prompt (no train)
+    # eval train set to compute  1-shot demonstration based on cosine similarity for next step 
     FT_MODEL_ID="fewshot-icl"
     PROMPT_TYPE="fewshot-similar-window+person3sent-default" 
 
-    python ./src/ft_llm.py  --do_eval_dev --do_eval_test \
+    python ./src/ft_llm.py  --do_eval_dev --do_eval_test --do_eval_train \
         --base_model_id $MODEL_ID --output_folder ${OUTPUT_FOLDER} \
         --ft_model_id  ""${FT_MODEL_ID} \
         --lr_scheduler $LR_SCHEDULER --lr $LR   --lora_r $LORA_R --max_steps $MAX_STEPS --epoch ${EP} \
@@ -35,7 +35,7 @@ do
     # infer with TraceERC prompt
     # first prediction as "emotional atmosphere" 
     SHORT_MODEL_NAME_ID=$(echo "$MODEL_ID" | cut -d'/' -f2)
-    PATH_DEMOTIONAL_FIRST_PREDICTION="${OUTPUT_FOLDER}/${DATANAME}_${SHORT_MODEL_NAME_ID}_ep${EP}_step-${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}_w${WINDOW}_${PROMPT_TYPE}_seed${seed}_L${MAX_SEQ_LEN}_llmdesc${EXTRACT_PROMTING_LLM_ID}_ED${EVAL_DELAY}_predefinedlb-False_idRun-${FT_MODEL_ID}/" 
+    PATH_DEMOTIONAL_FIRST_PREDICTION="${OUTPUT_FOLDER}/${DATANAME}_${SHORT_MODEL_NAME_ID}_ep${EP}_step${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}_w${WINDOW}_${PROMPT_TYPE}_seed${seed}_L${MAX_SEQ_LEN}_llmdesc${EXTRACT_PROMTING_LLM_ID}_ED${EVAL_DELAY}_predefinedlb-False_idRun-${FT_MODEL_ID}/" 
     PROMPT_TYPE="fewshot-similar-traceerc" 
 
     python ./src/ft_llm.py  --do_eval_dev --do_eval_test  \
