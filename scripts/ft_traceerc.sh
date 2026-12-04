@@ -13,7 +13,7 @@ echo "_ep${EP}_step${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}_
 
 DATA_FOLDER="./data/"
 OUTPUT_FOLDER="./finetuned_llm/"
-MODEL_ID="Qwen/Qwen3-8B"   
+MODEL_ID="Qwen/Qwen3-14B"   
 PROMPT_TYPE="spdesc3sent"
 
 # for seed in  41 42 43 44 45 46 47 48 49 50 ;

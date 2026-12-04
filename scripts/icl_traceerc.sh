@@ -14,7 +14,7 @@ echo "_ep${EP}_step-${MAX_STEPS}_lrs-${LR_SCHEDULER}${LR}_${TOPK}shot_r${LORA_R}
 
 DATA_FOLDER="./data/"
 OUTPUT_FOLDER="./icl_results/"
-MODEL_ID="Qwen/Qwen3-8B"   
+MODEL_ID="Qwen/Qwen3-14B"   
  
 # for seed in  41 42 43 44 45 46 47 48 49 50 ;
 for seed in  41 ;
