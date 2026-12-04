@@ -1,0 +1,20 @@
+pytorch-lightning
+torch
+huggingface
+lightning
+accelerate
+bitsandbytes
+datasets # install again: pip install -U datasets
+peft
+trl
+scikit-learn
+tensorboard
+tensorboardX
+sentence_transformers
+tiktoken
+blobfile
+sentencepiece
+bitsandbytes
+fasttext
+easynmt
+flash-attn
