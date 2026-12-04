@@ -86,11 +86,16 @@ Init python environment
             └── ...
         ```
 3. Train  
-    Run following command to train a new model. 
+    Run following command to train a TraceERC model. 
     ```bash 
-    python src/llm_bio_extract.py # to extract speaker bio
-    bash scrips/train_llm.sh # to train a llm model
+    bash scripts/ft_traceerc.sh # to train trace erc with LoRA
     ```
+
+    Run following command to to run  TraceERC in-context learning experiments.
+    ```bash 
+    bash scripts/icl_traceerc.sh  
+    ```
+
     > **Note**: Please check this scripts to check the setting and choose which data you want to run. 
 
 ## Citation 
