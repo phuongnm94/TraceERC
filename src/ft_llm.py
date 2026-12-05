@@ -240,18 +240,15 @@ if __name__=='__main__':
     # generate training data for LLM  
     args.prompting_type_jsonl_data = prompting_type_jsonl_data
     all_path_folder_preprocessed_data = [f"{output_dir}/{args.data_name}.{d_type}.{args.kshot}shot_w{args.window}_{prompting_type_jsonl_data}.jsonl" \
-        for d_type in (([ 'train'] if args.do_train or args.do_eval_train else []) + [ 'valid',  'test'])]
+        for d_type in ['train',  'valid',  'test']]
     if args.re_gen_data:
         process(all_path_folder_preprocessed_data, args) 
                     
     
     # Load jsonl data from disk
+    dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[0], split="train", cache_dir=output_dir)
     valid_dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[1], split="train", cache_dir=output_dir)
     test_dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[2], split="train", cache_dir=output_dir)
-    if args.do_train or args.do_eval_train:
-        dataset = load_dataset("json", data_files=all_path_folder_preprocessed_data[0], split="train", cache_dir=output_dir)
-    else: 
-        dataset = valid_dataset # just for code run without problem - but this will not be used
     
 
     # Load model and tokenizer

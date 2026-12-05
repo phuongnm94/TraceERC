@@ -31,6 +31,8 @@ do
         --seed $seed  --max_seq_len $MAX_SEQ_LEN --eval_delay $EVAL_DELAY \
         --data_folder $DATA_FOLDER   --re_gen_data
 
+    # re-eval to filter the noise text generated - only keep label words
+    python ./src/icl_evaluate.py 
 
     # infer with TraceERC prompt
     # first prediction as "emotional atmosphere" 

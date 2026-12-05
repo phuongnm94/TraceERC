@@ -9,7 +9,8 @@ from reformat_data_ft_llm import get_label_map
 if __name__=="__main__":
     wrong_path_files = []
     for file_path in glob.glob('./icl_results/*/result_*.json'):
-        d_type = 'test' if 'result_test' in file_path else 'valid' if 'result_valid' in file_path else None
+        d_type = 'test' if 'result_test' in file_path else 'valid' if 'result_valid' in file_path else \
+              'train' if 'result_train' in file_path else None
         
         data_name = None
         for _data_name_check in ['meld', 'iemocap', 'emorynlp']:
