@@ -222,8 +222,7 @@ if __name__=='__main__':
     set_random_seed(args.seed)
     
     # correct the prompting type name :
-    prompting_type_jsonl_data = f"{args.prompting_type}-ec" if args.path_emotional_first_prediction is not None else args.prompting_type
-    prompting_type_jsonl_data = f"{prompting_type_jsonl_data}-ec" if args.predefined_label_in_prompt else prompting_type_jsonl_data
+    prompting_type_jsonl_data = args.prompting_type
     
     ft_model_id = f"{args.data_name}_{args.base_model_id.split('/')[-1]}_ep{args.epoch}_step{args.max_steps}_lrs-{args.lr_scheduler}{args.lr}"+\
                 f"_{args.kshot}shot_r{args.lora_r}_w{args.window}_{prompting_type_jsonl_data}_seed{args.seed}_L{args.max_seq_len}"+\

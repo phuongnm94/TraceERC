@@ -571,7 +571,7 @@ def process(paths_folder_preprocessed_data, args):
                     for utterance_sample in samples:
                         for _msg_info in utterance_sample["messages"]:
                             _msg_info['content'] = _msg_info['content'].replace('### You are an expert at analyzing the emotion of utterances among speakers in a conversation.',
-                                                                    f'### You are an expert at analyzing the emotion of utterances among speakers in a conversation. You need to predict the emotional label from emotional label set {label_set_str}.')
+                                                                    f'### You are an expert at analyzing the emotion of utterances among speakers in a conversation. You need to predict the emotional label from emotional label set {label_set_str}. Select an emotional label and provide only that label, without any explanation.')
 
                 new_format_ = new_format_ + samples
             return new_format_
